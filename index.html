@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shader Web Component</title>
+  <style>
+    body {
+      margin: 0;
+    }
+
+    gl-shader {
+      border-radius: 50%;
+    }
+  </style>
+</head>
+<body>
+  <gl-shader width="300" height="300" src="
+    out vec4 color;
+
+    void main() {
+      vec2 st = gl_FragCoord.xy / u_resolution.xy;
+      
+      float start = 0.034;
+      float interval = start / 2.0;
+      vec2 center1 = vec2(0.5, 0.5);
+      vec2 center2 = u_mouse/u_resolution.xy;
+      float c1 = mod(distance(st, center1), start) < interval ? 1.0 : 0.0;
+      float c2 = mod(distance(st, center2), start) < interval ? 1.0 : 0.0;
+      float c = (c1 + c2);
+      color = vec4(1.0 - c, 1.0 - c , 1.0 - c, 1.0);
+  }
+  ">
+  </gl-shader>
+  <script type="module" src="src/index.ts"></script>
+</body>
+</html>

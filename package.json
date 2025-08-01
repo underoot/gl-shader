@@ -1,0 +1,6 @@
+{
+  "name": "@underoot/gl-shader",
+  "dependencies": {
+    "vite": "^5.4.11"
+  }
+}
